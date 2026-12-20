@@ -5,8 +5,9 @@
   "private": true,
   "license": "MIT",
   "dependencies": {
-    "@upstash/redis": "^1.35.3"
-  },
+  "@upstash/redis": "^1.35.3",
+  "@vercel/speed-insights": "^2.0.0"
+},
   "scripts": {
     "check": "node --check app-state-sync.js && node --check app.js && node --check sw.js && node --check server.js && node --check tests/state-sync.test.js && node --check tests/server.test.js",
     "start": "node server.js",
@@ -21,8 +22,5 @@
     "dashboard",
     "template",
     "pwa"
-  ],
-  "dependencies": {
-    "@vercel/speed-insights": "^2.0.0"
-  }
+  ]
 }
