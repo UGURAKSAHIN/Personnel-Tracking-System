@@ -1,28 +1,50 @@
 {
   "name": "personnel-tracking-system-pro",
   "version": "1.0.1",
-  "description": "Offline-ready personnel dashboard packaged for demos, delivery, and digital product sales.",
+  "description": "Offline-ready personnel management dashboard with PWA support, Redis synchronization, and Vercel deployment.",
   "private": true,
   "license": "MIT",
-  "dependencies": {
-    "@upstash/redis": "^1.35.3"
+  "author": "Uğur Akşahin",
+  "type": "commonjs",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.0.0"
   },
   "scripts": {
-    "check": "node --check app-state-sync.js && node --check app.js && node --check sw.js && node --check server.js && node --check tests/state-sync.test.js && node --check tests/server.test.js",
     "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check app-state-sync.js && node --check app.js && node --check sw.js && node --check server.js && node --check tests/state-sync.test.js && node --check tests/server.test.js && node --check scripts/build-vercel.js",
     "test": "node --test",
+    "test:watch": "node --test --watch",
+    "validate": "npm run check && npm test",
+    "build": "npm run build:vercel",
     "build:vercel": "node scripts/build-vercel.js",
     "build:package": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/build-product.ps1",
     "build:pages": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/build-pages.ps1"
   },
-  "keywords": [
-    "personnel",
-    "employee",
-    "dashboard",
-    "template",
-    "pwa"
-  ],
   "dependencies": {
+    "@upstash/redis": "^1.35.3",
     "@vercel/speed-insights": "^2.0.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/UGURAKSAHIN/Personnel-Tracking-System.git"
+  },
+  "bugs": {
+    "url": "https://github.com/UGURAKSAHIN/Personnel-Tracking-System/issues"
+  },
+  "homepage": "https://github.com/UGURAKSAHIN/Personnel-Tracking-System#readme",
+  "keywords": [
+    "personnel-management",
+    "employee-management",
+    "personnel-tracking",
+    "dashboard",
+    "pwa",
+    "offline-first",
+    "redis",
+    "upstash",
+    "vercel",
+    "nodejs",
+    "javascript"
+  ]
 }
